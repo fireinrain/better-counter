@@ -1,0 +1,28 @@
+# Changelog
+
+## 0.2.0
+
+完全按 JetBrains Statistic 5.4.1 的反编译源码重写：
+
+- 改为**按扩展名分组**，与原始插件一致（不再按 VS Code 语言分组）。
+- Overview 表恢复原始 11 列：`Extension / Count / Size SUM / Size MIN / Size MAX / Size AVG / Lines / Lines MIN / Lines MAX / Lines AVG / Lines CODE`，并固定 `Total:` 汇总行。
+- 为 `separateTabsFileTypes` 中的扩展名生成独立 Tab，列与原始文件类型表一致（8 列，含代码/注释/空行百分比）。
+- 计数算法改为原始 `getLOCBean` 的逐行、语言无关实现：空行、`//`/`#`、`/* */`、`"""`、`'''`、`<!-- -->`，不解析字符串字面量。
+- 恢复原始默认设置：排除扩展名、独立 Tab 扩展名、超大文件 50 MiB、单行 1 MiB，以及 `.idea`/`node_modules`/`__pycache__`/`.git`/`.svn`/`target`/生成文件等过滤项。
+- CSV 表头与 `Total Statistics:` 汇总块与原始导出格式一致。
+- 面板新增 `Refresh on selection`；双击 Overview 行切换 Tab 或选择该扩展名的文件。
+- 状态栏改为显示总行数，可在设置中关闭。
+- 配置键从 0.1.0 的 glob/语言模型迁移到原始插件的设置模型。
+- 新增 GitHub Actions 自动发版工作流（推送 `v*` tag 时打包、创建 Release，并可选发布到 VS Code 市场）。
+- README 新增 VS Code Marketplace 发布说明。
+
+## 0.1.0
+
+- Initial release.
+- Statistics per file type, folder and file.
+- Code / comment / blank line classification with a language-aware lexer.
+- Include / exclude globs, `.gitignore` and VS Code exclude support.
+- Sortable, filterable webview with summary cards and distribution bars.
+- CSV export.
+- Status bar integration.
+- Current file statistics command.

@@ -1,0 +1,274 @@
+{
+  "name": "better-counter",
+  "displayName": "Statistic",
+  "description": "VS Code port of the JetBrains Statistic plugin: counts files, size, lines, code, comment and blank lines per file extension.",
+  "version": "0.2.0",
+  "publisher": "better-counter",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fireinrain/better-counter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fireinrain/better-counter/issues"
+  },
+  "homepage": "https://github.com/fireinrain/better-counter#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "statistic",
+    "statistics",
+    "lines of code",
+    "loc",
+    "code metrics",
+    "counter",
+    "comment lines",
+    "blank lines",
+    "file size"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "betterCounter.show",
+        "title": "Show Statistics",
+        "category": "Statistic"
+      },
+      {
+        "command": "betterCounter.refresh",
+        "title": "Refresh",
+        "category": "Statistic"
+      },
+      {
+        "command": "betterCounter.exportCsv",
+        "title": "Export Statistics to CSV",
+        "category": "Statistic"
+      },
+      {
+        "command": "betterCounter.countCurrentFile",
+        "title": "Refresh on Selection / Current File",
+        "category": "Statistic"
+      },
+      {
+        "command": "betterCounter.openSettings",
+        "title": "Settings",
+        "category": "Statistic"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "betterCounter.show"
+        },
+        {
+          "command": "betterCounter.refresh"
+        },
+        {
+          "command": "betterCounter.exportCsv"
+        },
+        {
+          "command": "betterCounter.countCurrentFile",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "betterCounter.openSettings"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "betterCounter.countCurrentFile",
+          "when": "editorIsOpen",
+          "group": "navigation@100"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Statistic",
+      "properties": {
+        "betterCounter.excludedFileTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "class",
+            "svn-base",
+            "svn-work",
+            "Extra",
+            "gif",
+            "png",
+            "jpg",
+            "jpeg",
+            "bmp",
+            "tga",
+            "tiff",
+            "ear",
+            "war",
+            "zip",
+            "jar",
+            "iml",
+            "iws",
+            "ipr",
+            "bz2",
+            "gz",
+            "pyc",
+            "ds_store"
+          ],
+          "description": "File extensions that are not counted (Statistic: excluded file types). Extensions are matched case-insensitively, without the leading dot."
+        },
+        "betterCounter.includedFileTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "When not empty, only these file extensions are counted. Takes precedence over the excluded list (Statistic: included file types)."
+        },
+        "betterCounter.separateTabsFileTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "java",
+            "xml",
+            "css",
+            "html",
+            "js",
+            "properties",
+            "jsp",
+            "txt",
+            "php",
+            "php4",
+            "php5",
+            "phtml",
+            "inc",
+            "py",
+            "vue",
+            "kt"
+          ],
+          "description": "Extensions that get their own per-file tab in addition to the Overview tab."
+        },
+        "betterCounter.excludedDirectoryNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Directory names to skip. The '*' wildcard is supported, e.g. 'generated*' or '.*' (Statistic: excluded directory names)."
+        },
+        "betterCounter.excludedDirectories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Directory paths to skip, relative to each workspace folder or absolute (Statistic: excluded directories)."
+        },
+        "betterCounter.excludeCompilerOutput": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude compiler output and build directories (out, bin, obj, build, dist)."
+        },
+        "betterCounter.excludeIdea9ArtifactDirectory": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude the .idea directory."
+        },
+        "betterCounter.excludeNPMDirectory": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude node_modules directories."
+        },
+        "betterCounter.excludePackageJsonPackage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude package.json and package-lock.json files."
+        },
+        "betterCounter.excludePyCacheDirectory": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude __pycache__ directories."
+        },
+        "betterCounter.excludeGitArtifactDirectory": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude .git directories."
+        },
+        "betterCounter.excludeSubversionArtifactDirectory": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude .svn directories."
+        },
+        "betterCounter.excludeAndroidRJavaFile": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude the generated R.java file."
+        },
+        "betterCounter.excludeMinifiedJavascript": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude minified JavaScript files (*.min.js)."
+        },
+        "betterCounter.excludeMinifiedStyleSheet": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude minified style sheets (*.min.css)."
+        },
+        "betterCounter.excludeDotArtifactDirectory": {
+          "type": "boolean",
+          "default": false,
+          "description": "Exclude every directory whose name starts with a dot."
+        },
+        "betterCounter.excludeTargetDirectories": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exclude target directories."
+        },
+        "betterCounter.activateWhenOpenProject": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open the Statistic panel automatically when VS Code starts with a folder or workspace open."
+        },
+        "betterCounter.maxFileSizeMB": {
+          "type": "number",
+          "default": 50,
+          "minimum": 0,
+          "description": "Files larger than this size (in MiB) are counted in the file count and size columns but their lines are not read. 0 means no limit. Defaults to the original 50 MiB."
+        },
+        "betterCounter.maxLineLengthMB": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "description": "Maximum number of bytes read per line (in MiB). Longer lines are truncated, like the original plugin. 0 means no limit. Defaults to 1 MiB."
+        },
+        "betterCounter.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the total line count in the status bar and update it after each scan."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "clean": "node -e \"require('fs').rmSync('out',{recursive:true,force:true})\"",
+    "compile": "npm run clean && tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}
