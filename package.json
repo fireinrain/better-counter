@@ -1,8 +1,8 @@
 {
   "name": "better-counter",
-  "displayName": "Statistic",
+  "displayName": "BetterCounter",
   "description": "VS Code port of the JetBrains Statistic plugin: counts files, size, lines, code, comment and blank lines per file extension.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "fireinrain",
   "license": "MIT",
   "repository": {

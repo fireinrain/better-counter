@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- 扩展显示名改为 `BetterCounter`，Publisher 改为 `fireinrain`。
+- 重新打包发布最终版图标：阶梯柱状图 + 向右上方的闪电箭头。
+
 ## 0.2.0
 
 完全按 JetBrains Statistic 5.4.1 的反编译源码重写：
