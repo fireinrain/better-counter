@@ -3,7 +3,7 @@
   "displayName": "Statistic",
   "description": "VS Code port of the JetBrains Statistic plugin: counts files, size, lines, code, comment and blank lines per file extension.",
   "version": "0.2.0",
-  "publisher": "better-counter",
+  "publisher": "fireinrain",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -35,6 +35,7 @@
     "onStartupFinished"
   ],
   "main": "./out/extension.js",
+  "icon": "icon.png",
   "contributes": {
     "commands": [
       {
