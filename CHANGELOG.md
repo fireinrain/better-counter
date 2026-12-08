@@ -13,7 +13,7 @@
 - 面板新增 `Refresh on selection`；双击 Overview 行切换 Tab 或选择该扩展名的文件。
 - 状态栏改为显示总行数，可在设置中关闭。
 - 配置键从 0.1.0 的 glob/语言模型迁移到原始插件的设置模型。
-- 新增 GitHub Actions 自动发版工作流（推送 `v*` tag 时打包、创建 Release，并可选发布到 VS Code 市场）。
+- 新增 GitHub Actions 自动发版工作流（推送 `v*` tag 时构建、打包并创建 GitHub Release；市场发布仍由本地手动完成）。
 - README 新增 VS Code Marketplace 发布说明。
 
 ## 0.1.0

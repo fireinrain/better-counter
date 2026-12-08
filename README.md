@@ -122,7 +122,7 @@ code --install-extension better-counter-0.2.0.vsix
    ```
 
    市场页展示的简介来自 `README.md`，更新日志来自 `CHANGELOG.md`，许可证来自 `LICENSE`，请保持它们最新。
-3. **创建 PAT**：进入 Azure DevOps → 右上角用户设置 → *Personal access tokens* → *New Token*：
+3. **创建 PAT（仅本地发布到市场时需要）**：进入 Azure DevOps → 右上角用户设置 → *Personal access tokens* → *New Token*：
    - Organization 选择 **All accessible organizations**；
    - Scopes 勾选 **Marketplace → Manage**；
    - 复制生成的 token（只显示一次）。
@@ -147,28 +147,35 @@ npx vsce publish patch
 
 ### 用 GitHub Actions 自动发版
 
-仓库已包含 [`.github/workflows/release.yml`](.github/workflows/release.yml)：
+仓库已包含 [`.github/workflows/release.yml`](.github/workflows/release.yml)。它**只负责构建、打包并生成 GitHub Release，不会发布到 VS Code 市场**；市场发布由你在本地手动完成。
 
 - 推送 `v*` tag（如 `v0.2.0`）时自动执行：`npm ci` → 校验 tag 与 `package.json` 版本一致 → 编译 → 打包 `.vsix` → 上传构建产物 → 创建 GitHub Release 并附带 `.vsix`；
-- 如果配置了 `VSCE_PAT` secret，还会自动发布到 VS Code 市场；
-- 也可以在 Actions 页面手动触发 *Release* workflow，并用 `publish` 开关决定是否发到市场。
+- 也可以在 Actions 页面手动触发 *Release* workflow 进行构建（手动触发不会创建 Release）。
 
-配置步骤：
+触发自动发版：
 
-1. 把项目推送到 GitHub。
-2. 在仓库 **Settings → Secrets and variables → Actions → New repository secret** 中添加：
-   - `VSCE_PAT`：上一步创建的 Azure DevOps PAT。
-3. 修改版本后提交，然后打 tag 并推送：
+1. 修改版本后提交：
 
    ```bash
    npm version patch --no-git-tag-version   # 或手动修改 package.json
    git add package.json package-lock.json
    git commit -m "chore: release v0.2.1"
+   ```
+
+2. 打 tag 并推送：
+
+   ```bash
    git tag v0.2.1
    git push origin main --tags
    ```
 
    注意 tag 必须与 `package.json` 的 `version` 完全一致，否则 workflow 会直接失败。
+
+3. 需要发布到市场时，在本地用 GitHub Release 里的 `.vsix` 或自行重新打包：
+
+   ```bash
+   npx vsce publish --packagePath better-counter-0.2.1.vsix
+   ```
 
 ### 发布检查清单
 
@@ -177,7 +184,7 @@ npx vsce publish patch
 - [ ] `npm run compile` 通过，`npm run package` 能生成 `.vsix`
 - [ ] 本地安装 `.vsix` 验证功能正常
 - [ ] tag（`vX.Y.Z`）与 `package.json` 版本一致
-- [ ] GitHub Secrets 中已配置 `VSCE_PAT`
+- [ ] 市场发布由本地执行，且 `vsce login` 或 `-p <PAT>` 可用
 
 ## License
 
