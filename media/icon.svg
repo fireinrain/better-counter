@@ -20,9 +20,20 @@
   <rect width="1024" height="1024" rx="230" fill="url(#sheen)"/>
   <rect x="5" y="5" width="1014" height="1014" rx="226" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="8"/>
 
-  <path d="M 239 770 L 239 627 A 79 79 0 0 1 397 627 L 397 770 Z" fill="url(#bars)" fill-opacity="0.55"/>
-  <path d="M 433 770 L 433 517 A 79 79 0 0 1 591 517 L 591 770 Z" fill="url(#bars)" fill-opacity="0.78"/>
-  <path d="M 627 770 L 627 407 A 79 79 0 0 1 785 407 L 785 770 Z" fill="url(#bars)" fill-opacity="1"/>
+  <path d="M 237 770 L 237 639 A 59 59 0 0 1 355 639 L 355 770 Z" fill="url(#bars)" fill-opacity="0.5"/>
+  <path d="M 381 770 L 381 549 A 59 59 0 0 1 499 549 L 499 770 Z" fill="url(#bars)" fill-opacity="0.66"/>
+  <path d="M 525 770 L 525 459 A 59 59 0 0 1 643 459 L 643 770 Z" fill="url(#bars)" fill-opacity="0.82"/>
+  <path d="M 669 770 L 669 369 A 59 59 0 0 1 787 369 L 787 770 Z" fill="url(#bars)" fill-opacity="1"/>
 
-  <rect x="239" y="792" width="546" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.28"/>
+  <rect x="237" y="792" width="550" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.28"/>
+
+  <g fill="none" stroke="#A63A00" stroke-width="60" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="155,705 410,540 490,635 790,395 819.6,372.8"/>
+  </g>
+  <polygon points="890,320 843.6,424.8 776.4,335.2" fill="#A63A00" stroke="#A63A00" stroke-width="22" stroke-linejoin="round"/>
+
+  <polygon points="890,320 843.6,424.8 776.4,335.2" fill="#FFFFFF"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="155,705 410,540 490,635 790,395 819.6,372.8"/>
+  </g>
 </svg>
