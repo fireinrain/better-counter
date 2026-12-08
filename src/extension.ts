@@ -26,7 +26,7 @@ export function activate(context: vscode.ExtensionContext): void {
     statusBar.text = `$(symbol-number) ${formatNumber(totals.total)} lines`;
     statusBar.tooltip = new vscode.MarkdownString(
       [
-        '**Statistic**',
+        '**BetterCounter**',
         '',
         `${formatNumber(totals.code)} code · ${formatNumber(totals.comment)} comment · ${formatNumber(totals.blank)} blank`,
         `${formatNumber(totals.files)} files · ${formatNumber(totals.total)} lines`,
@@ -39,10 +39,10 @@ export function activate(context: vscode.ExtensionContext): void {
       vscode.StatusBarAlignment.Right,
       90
     );
-    item.name = 'Statistic';
+    item.name = 'BetterCounter';
     item.command = 'betterCounter.show';
-    item.text = '$(symbol-number) Statistic';
-    item.tooltip = 'Show file statistics (Statistic)';
+    item.text = '$(symbol-number) BetterCounter';
+    item.tooltip = 'Show file statistics (BetterCounter)';
     item.show();
     return item;
   };
@@ -73,7 +73,7 @@ export function activate(context: vscode.ExtensionContext): void {
     const editor = vscode.window.activeTextEditor;
     if (!editor) {
       void vscode.window.showInformationMessage(
-        'Statistic: open a file first.'
+        'BetterCounter: open a file first.'
       );
       return;
     }
@@ -106,7 +106,7 @@ export function activate(context: vscode.ExtensionContext): void {
     const stats = countDocument(document);
     if (!stats) {
       void vscode.window.showInformationMessage(
-        `Statistic: cannot determine a file type for ${name}.`
+        `BetterCounter: cannot determine a file type for ${name}.`
       );
       return;
     }

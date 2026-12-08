@@ -2,7 +2,7 @@
   "name": "better-counter",
   "displayName": "BetterCounter",
   "description": "VS Code port of the JetBrains Statistic plugin: counts files, size, lines, code, comment and blank lines per file extension.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "fireinrain",
   "license": "MIT",
   "repository": {
@@ -41,27 +41,27 @@
       {
         "command": "betterCounter.show",
         "title": "Show Statistics",
-        "category": "Statistic"
+        "category": "BetterCounter"
       },
       {
         "command": "betterCounter.refresh",
         "title": "Refresh",
-        "category": "Statistic"
+        "category": "BetterCounter"
       },
       {
         "command": "betterCounter.exportCsv",
         "title": "Export Statistics to CSV",
-        "category": "Statistic"
+        "category": "BetterCounter"
       },
       {
         "command": "betterCounter.countCurrentFile",
         "title": "Refresh on Selection / Current File",
-        "category": "Statistic"
+        "category": "BetterCounter"
       },
       {
         "command": "betterCounter.openSettings",
         "title": "Settings",
-        "category": "Statistic"
+        "category": "BetterCounter"
       }
     ],
     "menus": {
@@ -92,7 +92,7 @@
       ]
     },
     "configuration": {
-      "title": "Statistic",
+      "title": "BetterCounter",
       "properties": {
         "betterCounter.excludedFileTypes": {
           "type": "array",
@@ -121,9 +121,62 @@
             "bz2",
             "gz",
             "pyc",
-            "ds_store"
+            "ds_store",
+            "ttf",
+            "otf",
+            "woff",
+            "woff2",
+            "eot",
+            "icns",
+            "ico",
+            "webp",
+            "avif",
+            "mp3",
+            "wav",
+            "flac",
+            "ogg",
+            "m4a",
+            "aac",
+            "mp4",
+            "mov",
+            "avi",
+            "mkv",
+            "webm",
+            "7z",
+            "rar",
+            "tar",
+            "tgz",
+            "xz",
+            "zst",
+            "lz4",
+            "pdf",
+            "doc",
+            "docx",
+            "xls",
+            "xlsx",
+            "ppt",
+            "pptx",
+            "exe",
+            "dll",
+            "so",
+            "dylib",
+            "o",
+            "a",
+            "lib",
+            "wasm",
+            "pdb",
+            "db",
+            "sqlite",
+            "sqlite3",
+            "apk",
+            "ipa",
+            "dmg",
+            "pkg",
+            "deb",
+            "rpm",
+            "msi"
           ],
-          "description": "File extensions that are not counted (Statistic: excluded file types). Extensions are matched case-insensitively, without the leading dot."
+          "description": "File extensions that are not counted (Statistic: excluded file types). Extensions are matched case-insensitively, without the leading dot. Defaults also exclude common fonts, media, archives, documents and compiled binaries so they are not read as text."
         },
         "betterCounter.includedFileTypes": {
           "type": "array",
@@ -163,8 +216,49 @@
           "items": {
             "type": "string"
           },
-          "default": [],
-          "description": "Directory names to skip. The '*' wildcard is supported, e.g. 'generated*' or '.*' (Statistic: excluded directory names)."
+          "default": [
+            "bower_components",
+            "jspm_packages",
+            "vendor",
+            ".pnpm-store",
+            ".yarn",
+            ".hg",
+            ".vscode",
+            ".vs",
+            ".fleet",
+            "venv",
+            ".venv",
+            "env",
+            ".pytest_cache",
+            ".mypy_cache",
+            ".ruff_cache",
+            ".tox",
+            ".nox",
+            ".hypothesis",
+            "coverage",
+            ".nyc_output",
+            ".cache",
+            ".parcel-cache",
+            ".next",
+            ".nuxt",
+            ".svelte-kit",
+            ".turbo",
+            ".vercel",
+            ".output",
+            ".angular",
+            ".gradle",
+            ".m2",
+            ".dart_tool",
+            ".pub-cache",
+            "Pods",
+            "DerivedData",
+            ".terraform",
+            ".serverless",
+            "tmp",
+            "temp",
+            ".tmp"
+          ],
+          "description": "Directory names to skip at any depth. The '*' wildcard is supported, e.g. 'generated*' or '.*'. Defaults exclude common dependency, build, cache and IDE folders."
         },
         "betterCounter.excludedDirectories": {
           "type": "array",
@@ -237,7 +331,7 @@
         "betterCounter.activateWhenOpenProject": {
           "type": "boolean",
           "default": false,
-          "description": "Open the Statistic panel automatically when VS Code starts with a folder or workspace open."
+          "description": "Open the BetterCounter panel automatically when VS Code starts with a folder or workspace open."
         },
         "betterCounter.maxFileSizeMB": {
           "type": "number",

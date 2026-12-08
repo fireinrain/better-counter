@@ -3,6 +3,7 @@
 src/**
 tsconfig.json
 .gitignore
+dev-doc.md
 node_modules/**
 *.vsix
 **/*.map

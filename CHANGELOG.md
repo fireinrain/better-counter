@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2
+
+- 面向用户的品牌统一为 `BetterCounter`：命令分类、设置标题、面板/状态栏、通知提示；CSV 默认文件名改为 `bettercounter-*.csv`。仅保留对 JetBrains 原插件 Statistic 的引用。
+- 默认排除更多常见目录：`vendor`、`.venv`、`coverage`、`.next`、`.nuxt`、`.gradle`、`.dart_tool`、`Pods`、`.terraform` 等，减少无关文件导致的统计偏差。
+- 默认排除字体、音视频、压缩包、文档、编译产物等二进制扩展名（如 `ttf`、`woff2`、`mp3`、`pdf`、`dll`、`wasm`），避免二进制文件被当作文本读取而虚增行数。
+
 ## 0.2.1
 
 - 扩展显示名改为 `BetterCounter`，Publisher 改为 `fireinrain`。

@@ -59,7 +59,7 @@ function timestamp(): string {
 
 export async function exportStatsToCsv(stats: ProjectStats): Promise<void> {
   const defaultUri = vscode.Uri.file(
-    `${stats.root}/statistic-${timestamp()}.csv`
+    `${stats.root}/bettercounter-${timestamp()}.csv`
   );
 
   const target = await vscode.window.showSaveDialog({

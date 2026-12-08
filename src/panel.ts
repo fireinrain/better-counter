@@ -33,7 +33,7 @@ export class BetterCounterPanel {
   ) {
     this.panel = vscode.window.createWebviewPanel(
       'betterCounter.panel',
-      'Statistic',
+      'BetterCounter',
       vscode.ViewColumn.Active,
       {
         enableScripts: true,
@@ -112,7 +112,7 @@ export class BetterCounterPanel {
       const stats = await vscode.window.withProgress<ProjectStats>(
         {
           location: vscode.ProgressLocation.Notification,
-          title: 'Calculating Statistic...',
+          title: 'Calculating BetterCounter...',
           cancellable: true,
         },
         async (progress, progressToken) => {
@@ -145,7 +145,7 @@ export class BetterCounterPanel {
       }
       const message = error instanceof Error ? error.message : String(error);
       this.post({ type: 'error', message });
-      void vscode.window.showErrorMessage(`Statistic: ${message}`);
+      void vscode.window.showErrorMessage(`BetterCounter: ${message}`);
     } finally {
       this.post({ type: 'busy', busy: false });
       this.cancellation?.dispose();
@@ -199,7 +199,7 @@ export class BetterCounterPanel {
         preview: true,
       });
     } catch {
-      void vscode.window.showWarningMessage(`Statistic: cannot open ${fsPath}`);
+      void vscode.window.showWarningMessage(`BetterCounter: cannot open ${fsPath}`);
     }
   }
 
@@ -276,14 +276,14 @@ function getWebviewHtml(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="${csp}" />
   <link rel="stylesheet" href="${styleUri}" />
-  <title>Statistic</title>
+  <title>BetterCounter</title>
 </head>
 <body>
   <div class="app">
     <div class="progress-bar" id="progress" hidden></div>
 
     <div class="toolbar">
-      <button id="refresh" class="tool" type="button" title="Calculating Statistic...">
+      <button id="refresh" class="tool" type="button" title="Recalculate statistics">
         <span class="ico">⟳</span> Refresh
       </button>
       <span class="divider"></span>
@@ -295,7 +295,7 @@ function getWebviewHtml(
         <span class="ico">⌖</span> Refresh on selection
       </button>
       <span class="divider"></span>
-      <button id="settings" class="tool" type="button" title="Configure statistic...">
+      <button id="settings" class="tool" type="button" title="Configure BetterCounter...">
         <span class="ico">⚙</span> Settings
       </button>
       <span class="scope" id="scope"></span>
@@ -314,7 +314,7 @@ function getWebviewHtml(
       </table>
       <div id="empty" class="empty hidden">
         <div class="empty-title">No files found</div>
-        <div class="empty-hint">Adjust the Statistic settings to include more file types.</div>
+        <div class="empty-hint">Adjust the BetterCounter settings to include more file types.</div>
       </div>
       <div id="error" class="error-banner hidden"></div>
     </div>
